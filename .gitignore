@@ -1,0 +1,5 @@
+streaming-move-main/serve_*/
+streaming-move-main/player/node_modules/
+streaming-move-main/player/dist/
+__pycache__/
+*.ts

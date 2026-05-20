@@ -1,0 +1,127 @@
+/* ─── Reset ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── Design tokens ──────────────────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg:           #060608;
+  --bg-elevated:  #0d0d12;
+  --surface:      #111116;
+  --surface-2:    #17171e;
+  --glass:        rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.07);
+
+  /* Brand */
+  --amber:        #f5a623;
+  --amber-dim:    rgba(245, 166, 35, 0.18);
+  --amber-glow:   rgba(245, 166, 35, 0.08);
+  --red:          #ff3030;
+  --red-dim:      rgba(255, 48, 48, 0.18);
+
+  /* Camera colors */
+  --source:       #f5a623;
+  --sink:         #4fc3f7;
+  --hq:           #81c784;
+  --source-dim:   rgba(245, 166, 35, 0.12);
+  --sink-dim:     rgba(79, 195, 247, 0.12);
+  --hq-dim:       rgba(129, 199, 132, 0.12);
+
+  /* Text */
+  --white:        #e8e8e8;
+  --muted:        #4a4a55;
+  --muted-2:      #333340;
+  --border:       #1e1e28;
+
+  /* Typography */
+  --mono:         'IBM Plex Mono', 'Courier New', monospace;
+  --condensed:    'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --sans:         'Inter', system-ui, sans-serif;
+
+  /* Gradients */
+  --gradient-header: linear-gradient(to right, rgba(245,166,35,0.03), transparent);
+  --gradient-video:  linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
+  --gradient-panel:  linear-gradient(to bottom, rgba(10,10,18,0.99), rgba(8,8,14,0.99));
+
+  /* Spacing */
+  --radius:       6px;
+  --radius-lg:    10px;
+
+  /* Transitions */
+  --transition:   0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--mono);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ─── Selection ──────────────────────────────────────────────────────────── */
+::selection { background: var(--amber-dim); color: var(--amber); }
+
+/* ─── Focus ──────────────────────────────────────────────────────────────── */
+button { font-family: inherit; }
+button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+button:focus:not(:focus-visible) { outline: none; }
+video:focus { outline: none; }
+
+/* ─── Animations ─────────────────────────────────────────────────────────── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50%       { opacity: 1;   transform: scale(1.2); }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 0.9; box-shadow: 0 0 0 0 rgba(255, 48, 48, 0.4); }
+  50%       { opacity: 1;   box-shadow: 0 0 0 4px rgba(255, 48, 48, 0);  }
+}
+
+@keyframes cam-glow {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1;   }
+}
+
+/* ─── Utility classes ────────────────────────────────────────────────────── */
+.font-mono      { font-family: var(--mono); }
+.font-condensed { font-family: var(--condensed); }
+.font-sans      { font-family: var(--sans); }
+.text-amber     { color: var(--amber); }
+.text-muted     { color: var(--muted); }
+.text-red       { color: var(--red); }
+.uppercase      { text-transform: uppercase; letter-spacing: 0.12em; }
